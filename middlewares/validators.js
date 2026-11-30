@@ -1,4 +1,4 @@
-const { body, query, validationResult } = require('express-validator');
+const { body, query, validationResult } = require("express-validator");
 
 /**
  * VALIDASI vs SANITASI - dua hal beda tapi sering jalan bareng:
@@ -13,38 +13,42 @@ const { body, query, validationResult } = require('express-validator');
 
 // 🛡️ DITANGANI DI SINI - Validasi Server-Side (topik #1) + Sanitasi (topik #2)
 const registerValidationRules = [
-  body('username')
+  body("username")
     .trim() // sanitasi: buang spasi nempel di depan/belakang
     .isLength({ min: 3, max: 20 })
-    .withMessage('Username harus 3-20 karakter')
+    .withMessage("Username harus 3-20 karakter")
     .isAlphanumeric()
-    .withMessage('Username cuma boleh huruf & angka, gak boleh spasi/simbol')
+    .withMessage("Username cuma boleh huruf & angka, gak boleh spasi/simbol")
     .escape(), // sanitasi: ubah karakter HTML-sensitif (<, >, &, dll) jadi entity aman
 
-  body('email')
+  body("email")
     .trim()
     .isEmail()
-    .withMessage('Format email gak valid')
+    .withMessage("Format email gak valid")
     .normalizeEmail(), // sanitasi: lowercase-in, buang titik/plus alias gmail, dll
 
-  body('password')
+  body("password")
     .isLength({ min: 8 })
-    .withMessage('Password minimal 8 karakter')
+    .withMessage("Password minimal 8 karakter")
     .matches(/\d/)
-    .withMessage('Password harus mengandung minimal 1 angka'),
+    .withMessage("Password harus mengandung minimal 1 angka"),
 ];
 
 const loginValidationRules = [
-  body('username').trim().notEmpty().withMessage('Username wajib diisi').escape(),
-  body('password').notEmpty().withMessage('Password wajib diisi'),
+  body("username")
+    .trim()
+    .notEmpty()
+    .withMessage("Username wajib diisi")
+    .escape(),
+  body("password").notEmpty().withMessage("Password wajib diisi"),
 ];
 
 const searchValidationRules = [
-  query('q')
+  query("q")
     .optional({ checkFalsy: true })
     .trim()
     .isLength({ max: 100 })
-    .withMessage('Kata pencarian maksimal 100 karakter')
+    .withMessage("Kata pencarian maksimal 100 karakter")
     .escape(), // sanitasi: kata pencarian bakal ditampilin lagi ke halaman, wajib di-escape
 ];
 
@@ -55,8 +59,8 @@ const searchValidationRules = [
  * `.trim()` dan `.escape()` di sini yang bikin before/after keliatan bedanya.
  */
 const sanitasiDemoRules = [
-  body('teks').trim().escape(),
-  body('email_input').optional({ checkFalsy: true }).trim().normalizeEmail(),
+  body("teks").trim().escape(),
+  body("email_input").optional({ checkFalsy: true }).trim().normalizeEmail(),
 ];
 
 /**

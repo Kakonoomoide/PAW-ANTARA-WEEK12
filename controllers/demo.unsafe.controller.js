@@ -25,7 +25,7 @@ async function sqlInjectionDemo(req, res) {
     });
 
     // ⚠️ RENTAN: string SQL disambung manual pake template literal
-    unsafeQueryString = `SELECT * FROM products WHERE name ILIKE '%${q}%'`;
+    unsafeQueryString = `SELECT * FROM products WHERE name LIKE '%${q}%'`;
     try {
       const [rows] = await sequelize.query(unsafeQueryString);
       unsafeResults = rows;

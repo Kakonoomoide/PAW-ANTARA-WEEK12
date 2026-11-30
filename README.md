@@ -66,7 +66,7 @@ npm run seed
 npm run dev
 ```
 
-5. Buka `http://localhost:3000`, login pake `rizki` / `password123`.
+5. Buka `http://localhost:3000`, login pake `admin` / `password123`.
 
 ## Endpoint
 
